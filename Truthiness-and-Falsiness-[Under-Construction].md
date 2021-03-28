@@ -1,0 +1,1 @@
+> What's true for you doesn't have to be true forever, and sometimes the truth isn't always for the better.
