@@ -1,4 +1,3 @@
-# Whitespace
 > They'll tell you I'm insane, but I've got a blank space, baby, and I'll write your name.
 
 You've probably heard that Python has significant whitespace, but it has special significance to the esoteric pythonista.
