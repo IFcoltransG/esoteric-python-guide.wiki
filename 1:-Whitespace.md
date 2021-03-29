@@ -1,6 +1,6 @@
 > They'll tell you I'm insane, but I've got a blank space, baby, and I'll write your name.
 
-You've probably heard that Python has significant whitespace, but it has special significance to the esoteric pythonista.
+You've probably heard that Python has significant whitespace, but whitespace has special significance to any esoteric pythonista.
 
 ## Indentation
 Unlike many programmers, Python won't fight you about whether you use tabs or spaces. If you replace all of the spaces and tabs in a Python file with each other, your code should still run. Using `·` for space and `↹` for tab, the following is valid Python:
@@ -43,7 +43,7 @@ If you want to put a space in a long number for readability, you're reading the 
 
 Numbers can be very misleading: `[0x_for x in (1, 2, 3)]` evaluates to `[15]`.
 
-<details> <summary> <i> Expand for an explanation. </i> </summary> This means <code>[0xF or (x in (1, 2, 3))]</code>. <code>0x_f</code> is a hexadecimal integer literal. F in hex is equal to 15 as a decimal. <code>o</code> is not a hex digit, so Python doesn't lump <code>or</code> into the literal. <code>15</code> is truthy, so using boolean short circuiting, the <code>x in (1, 2, 3)</code> is never executed, so <code>x</code> being undefined causes no error. The <code>15</code> is in a list literal rather than a list comprehension.) </details>
+<details> <summary> <i> Expand for an explanation. </i> </summary> This means <code>[0xF or (x in (1, 2, 3))]</code>. <code>0x_f</code> is a hexadecimal integer literal, and F in hex equals 15 as a decimal. <code>o</code> isn't a hex digit, so Python doesn't lump <code>or</code> into the literal. <code>15</code> is truthy, so using boolean short circuiting, the <code>x in (1, 2, 3)</code> is never executed. That means <code>x</code> being undefined causes no error. The <code>15</code> is in a list literal rather than a list comprehension.) </details>
 
 Whitespace can be a very confusing tool. For instance, the so called 'pistol operator' or 'comma assignment' —
 ```python
@@ -54,10 +54,12 @@ print(only_element) # 42
 — is better rendered as `only_element, = numbers`, `(only_element,) = numbers`, or equivalently `[only_element] = numbers`. The last makes it clear that the pistol operator uses iterable unpacking and irresponsible whitespace to extract the only element of a list.
 
 ## Semicolons
-Semicolons can be useful for avoiding needing to type indentation characters; they act as a replacement newline for separating statements because Python and C are basically the same language.
+Semicolons can be useful to avoid needing to type indentation characters; they act as a replacement newline for separating statements because Python and C are basically the same language.
 ```python
 while 2+2!=5: print("Try again."); break;
 ```
+Both statements are part of the loop.
+
 ## Practicalities
 —Whitespace is great, but what does it mean for golfing?
 
