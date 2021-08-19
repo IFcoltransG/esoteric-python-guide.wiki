@@ -41,7 +41,7 @@ If you want to put a space in a long number for readability, you're reading the 
 
 ### Oddities
 
-Numbers can be very misleading: `[0x_for x in (1, 2, 3)]` evaluates to `[15]`.
+Numbers can be extremely misleading: `[0x_for x in (1, 2, 3)]` evaluates to `[15]`. It startles enough people that Python 3.10 has deprecated this kind of syntax misuse.
 
 <details> <summary> <i> Expand for an explanation. </i> </summary> This means <code>[0xF or (x in (1, 2, 3))]</code>. <code>0x_f</code> is a hexadecimal integer literal, and F in hex equals 15 as a decimal. <code>o</code> isn't a hex digit, so Python doesn't lump <code>or</code> into the literal. <code>15</code> is truthy, so using boolean short circuiting, the <code>x in (1, 2, 3)</code> is never executed. That means <code>x</code> being undefined causes no error. The <code>15</code> is in a list literal rather than a list comprehension.) </details>
 
@@ -51,7 +51,7 @@ numbers = [42]
 only_element ,= numbers
 print(only_element) # 42
 ```
-— is better rendered as `only_element, = numbers`, `(only_element,) = numbers`, or equivalently `[only_element] = numbers`. The last makes it clear that the pistol operator uses iterable unpacking and irresponsible whitespace to extract the only element of a list.
+— is better rendered as `only_element, = numbers`, `(only_element,) = numbers`, or equivalently `[only_element] = numbers`. The last makes it clear that the pistol operator uses iterable unpacking and irresponsible whitespace to extract the only element of a list. The 'space-invader increment operator' `x -=- 1` is in a similar vein (parsing as `x -= -1`).
 
 ## Semicolons
 Semicolons can be useful to avoid needing to type indentation characters; they act as a replacement newline for separating statements because Python and C are basically the same language.
