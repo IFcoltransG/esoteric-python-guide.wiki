@@ -1,12 +1,28 @@
 > What's true for you doesn't have to be true forever, and sometimes the truth isn't always for the better.
 
-Philosophy tells us that some sentences are neither true nor false, such as this one. Fortunately, Python doesn't care what philosophers think.
+Humanity has been trying to figure out the nature of truth for millennia. Philosophy tells us that some sentences are neither true nor false, such as this one. Fortunately, Python doesn't care what philosophers think.
 
 ## Booleans
 
 Booleans start simple enough: they can either be `True` or `False`. In the same way that `1 + 1` equals `2`, `1 + 1 == 2` equals `True`. Python seems to respect mathematics more than philosophy, and there's a whole branch of algebra dedicated to combining `True` and `False` with the operators `and`, `or` and `not`. (An interesting coincidence: the mathematician who invented Boolean algebra, George Boole, was named after Booleans.)
 
 `and`, `not` and `or` are pretty intuitive, though `or` is inclusive, meaning `True or True` is `True`.
+
+<details> <summary> <i> Expand for the full truth table. </i> </summary>
+Here is a lookup table for any <code>A</code> and any <code>B</code>.
+<table>
+  <tr>
+    <th>A</th><th>B</th><th>not A</th><th>not B</th><th>A and B</th><th>A or B</th> </tr>
+  <tr>
+    <th>False</th><th>False</th><td>True</td><td>True</td><td>False</td><td>False</td> </tr>
+  <tr>
+    <th>False</th><th>True</th><td>True</td><td>False</td><td>False</td><td>True</td><tr>
+    <th>True</th><th>False</th><td>False</td><td>True</td><td>False</td><td>True</td> </tr>
+  <tr>
+    <th>True</th><th>True</th><td>False</td><td>False</td><td>True</td><td>True</td> </tr>
+  </tr>
+</table>
+</details>
 
 It is almost never necessary to write `x == True` or `x == False`. `x` and `not x` are cleaner, which may or may not be a good thing. You should also be careful when returning Booleans in `if` statements:
 
@@ -15,8 +31,9 @@ if x is True:
     return True
 else:
     return False
+# returns True when x is True, and False when x is False
 ```
-You can simply write `return x`.  You probably don't need to be warned that `not not` is pointless.
+You can simply write `return x`. You probably don't need to be warned that `not not` is pointless.
 
 ### Weirder
 
@@ -51,7 +68,36 @@ This makes conversion between Booleans and integers entirely implicit. You can u
 
 ## Algebra
 
-Knowing Boolean algebra won't do you any harm but only one part is essential: De Morgan's Law. `(not a) or (not b)` is always equal to `not (a or b)`. Likewise, `(not a) and (not b)` is `not (a and b)`. In other words, if you have a `not` outside an `and` or `or`, you can bring it inside by negating both operands `a` and `b`, then swapping `and` with `or`. Equivalently, you can negate both operands if you also negate the whole expression and swap the `and`/`or`. (Make sure you know where your brackets are, so you don't accidentally negate `a` rather than the whole expression.)
+Knowing Boolean algebra won't do you any harm but only one part is essential: De Morgan's Law. `(not a) or (not b)` is always equal to `not (a and b)`. Likewise, `(not a) and (not b)` is `not (a or b)`.
+
+<details> <summary> <i> Expand for another way of putting it. </i> </summary> In other words, if you have a <code>not</code> outside an <code>and</code> or <code>or</code> expression, you can bring it inside of the expression by negating both operands <code>a</code> and <code>b</code>, then swapping <code>and</code> with <code>or</code>. Equivalently, you can negate both operands if you also negate the whole expression and swap the <code>and</code>/<code>or</code>. (Make sure you know where your brackets are, so you don't accidentally negate <code>a</code> rather than the whole expression.) Here's a demonstration that <code>not (A and B)</code> is <code>(not A) or (not B)</code>:
+<table>
+  <tr>
+    <th>A</th><th>B</th><th>not A<br></th><th>not B<br></th><th>A and B<br></th><th>not (A and B)<br></th><th>(not A) or (not B)<br></th> </tr>
+  <tr>
+    <th>False</th><th>False</th><td>True</td><td>True</td><td>False</td><td>True</td><td>True</td> </tr>
+  <tr>
+    <th>False</th><th>True</th><td>True</td><td>False</td><td>False</td><td>True</td><td>True</td> </tr>
+  <tr>
+    <th>True</th><th>False</th><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td> </tr>
+  <tr>
+    <th>True</th><th>True</th><td>False</td><td>False</td><td>True</td><td>False</td><td>False</td> </tr>
+</table>
+And here's <code>not (A or B)</code> is <code>(not A) and (not B)</code>:
+<table>
+  <tr>
+    <th>A</th><th>B</th><th>not A<br></th><th>not B<br></th><th>A or B<br></th><th>not (A or B)<br></th><th>(not A) and (not B)<br></th> </tr>
+  <tr>
+    <th>False</th><th>False</th><td>True</td><td>True</td><td>False</td><td>True</td><td>True</td> </tr>
+  <tr>
+    <th>False</th><th>True</th><td>True</td><td>False</td><td>True</td><td>False</td><td>False</td> </tr>
+  <tr>
+    <th>True</th><th>False</th><td>False</td><td>True</td><td>True</td><td>False</td><td>False</td> </tr>
+  <tr>
+    <th>True</th><th>True</th><td>False</td><td>False</td><td>True</td><td>False</td><td>False</td> </tr>
+</table>
+</details>
+
 
 ## Pragmatism
 If you need to select an expression based on a Boolean, indexing `(a,b)[boolean]` is often shorter than an explicit ternary conditional `b if boolean else a`. The problem with the former is that it will always evaluate both `a` and `b`. For example, `(print("a"),print("b"))[boolean]` will always print both `a` and `b`, so should be converted to `print(("a","b")[boolean])`  or `print("ab"[boolean])` to print only one of the two. (Many other situations can be shortened using short-circuiting.)
