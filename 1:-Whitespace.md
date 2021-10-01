@@ -43,9 +43,10 @@ If you want to put a space in a long number for readability, you're reading the 
 
 Numbers can be extremely misleading: `[0x_for x in (1, 2, 3)]` evaluates to `[15]`. It startles enough people that Python 3.10 has deprecated this kind of syntax misuse.
 
-<details> <summary> <i> Expand for an explanation. </i> </summary> This means <code>[0xF or (x in (1, 2, 3))]</code>. <code>0x_f</code> is a hexadecimal integer literal, and F in hex equals 15 as a decimal. <code>o</code> isn't a hex digit, so Python doesn't lump <code>or</code> into the literal. <code>15</code> is truthy, so using boolean short circuiting, the <code>x in (1, 2, 3)</code> is never executed. That means <code>x</code> being undefined causes no error. The <code>15</code> is in a list literal rather than a list comprehension.) </details>
+<details> <summary> <i> Expand for an explanation. </i> </summary> This means <code>[0xF or (x in (1, 2, 3))]</code>. <code>0x_f</code> is a hexadecimal integer literal, and F in hex equals 15 as a decimal. <code>o</code> isn't a hex digit, so Python doesn't lump <code>or</code> into the literal. (<code>15</code> is truthy, so using Boolean short circuiting, the <code>x in (1, 2, 3)</code> is never executed. That means <code>x</code> being undefined causes no error. The <code>15</code> is in a list literal rather than a list comprehension.) </details>
 
-Whitespace can be a very confusing tool. For instance, the so called 'pistol operator' or 'comma assignment' —
+#### Quasi-operators
+Whitespace can be a very confusing tool for things other than numbers. For instance, the so called 'pistol operator' or 'comma assignment' —
 ```python
 numbers = [42]
 only_element ,= numbers
