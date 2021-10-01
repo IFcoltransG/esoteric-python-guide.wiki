@@ -70,7 +70,10 @@ This makes conversion between Booleans and integers entirely implicit. You can u
 
 Knowing Boolean algebra won't do you any harm but only one part is essential: De Morgan's Law. `(not a) or (not b)` is always equal to `not (a and b)`. Likewise, `(not a) and (not b)` is `not (a or b)`.
 
-<details> <summary> <i> Expand for another way of putting it. </i> </summary> In other words, if you have a <code>not</code> outside an <code>and</code> or <code>or</code> expression, you can bring it inside of the expression by negating both operands <code>a</code> and <code>b</code>, then swapping <code>and</code> with <code>or</code>. Equivalently, you can negate both operands if you also negate the whole expression and swap the <code>and</code>/<code>or</code>. (Make sure you know where your brackets are, so you don't accidentally negate <code>a</code> rather than the whole expression.) Here's a demonstration that <code>not (A and B)</code> is <code>(not A) or (not B)</code>:
+<details> <summary> <i> Expand for another way of putting it. </i> </summary> You probably use De Morgan's Law every day. If you are not <i>rich and famous</i>, then you are either <i>not rich</i>, or <i>not famous</i>. If you are not <i>hungry or thirsty</i>, then you must be both <i>not hungry</i>, and <i>not thirsty</i>.
+<p>
+<p>
+In other words, if you have a <code>not</code> outside an <code>and</code> or <code>or</code> expression, you can bring it inside of the expression by negating both operands <code>a</code> and <code>b</code>, then swapping <code>and</code> with <code>or</code>. Equivalently, you can negate both operands if you also negate the whole expression and swap the <code>and</code>/<code>or</code>. (Make sure you know where your brackets are, so you don't accidentally negate <code>a</code> rather than the whole expression.) Here's a demonstration that <code>not (A and B)</code> is <code>(not A) or (not B)</code>:
 <table>
   <tr>
     <th>A</th><th>B</th><th>not A<br></th><th>not B<br></th><th>A and B<br></th><th>not (A and B)<br></th><th>(not A) or (not B)<br></th> </tr>
